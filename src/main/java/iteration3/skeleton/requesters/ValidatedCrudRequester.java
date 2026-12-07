@@ -1,0 +1,23 @@
+package iteration3.skeleton.requesters;
+
+import io.restassured.specification.RequestSpecification;
+import io.restassured.specification.ResponseSpecification;
+import iteration3.models.BaseModel;
+import iteration3.skeleton.Endpoint;
+
+public class ValidatedCrudRequester<T extends BaseModel> extends HttpRequest {
+    private CrudRequester crudRequester;
+
+    public ValidatedCrudRequester(RequestSpecification requestSpecification, Endpoint endpoint, ResponseSpecification responseSpecification) {
+        super(requestSpecification, endpoint, responseSpecification);
+        this.crudRequester = new CrudRequester(requestSpecification, endpoint, responseSpecification);
+    }
+
+    public T post(BaseModel model) {
+        return (T) crudRequester.post(model).extract().as(endpoint.getResponseModel());
+    }
+
+    public T put(BaseModel model) {
+        return (T) crudRequester.put(model).extract().as(endpoint.getResponseModel());
+    }
+}
