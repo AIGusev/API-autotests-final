@@ -12,6 +12,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class RenameResponse extends BaseModel {
+    private String name;
     private Customer customer;
 
     @Data

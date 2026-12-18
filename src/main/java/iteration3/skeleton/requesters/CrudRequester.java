@@ -25,12 +25,25 @@ public class CrudRequester extends HttpRequest implements CrudEndpointInterface 
                 .spec(responseSpecification);
     }
 
+    public ValidatableResponse post() {
+        return post(null);
+    }
+
     public ValidatableResponse put(BaseModel model) {
         var body = model == null ? "" : model;
         return given()
                 .spec(requestSpecification)
                 .body(body)
                 .put(endpoint.getUrl())
+                .then()
+                .assertThat()
+                .spec(responseSpecification);
+    }
+
+    public ValidatableResponse get() {
+        return given()
+                .spec(requestSpecification)
+                .get(endpoint.getUrl())
                 .then()
                 .assertThat()
                 .spec(responseSpecification);

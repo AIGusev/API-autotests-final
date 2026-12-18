@@ -17,7 +17,15 @@ public class ValidatedCrudRequester<T extends BaseModel> extends HttpRequest {
         return (T) crudRequester.post(model).extract().as(endpoint.getResponseModel());
     }
 
+    public T post() {
+        return post(null);
+    }
+
     public T put(BaseModel model) {
         return (T) crudRequester.put(model).extract().as(endpoint.getResponseModel());
+    }
+
+    public T get() {
+        return (T) crudRequester.get().extract().as(endpoint.getResponseModel());
     }
 }

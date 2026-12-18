@@ -28,5 +28,13 @@ public class RenameTest extends BaseTest {
                 .put(renameRequest);
 
         softly.assertThat(renameResponse.getCustomer().getName()).isEqualTo(newName);
+
+        var profileResponse = new ValidatedCrudRequester<RenameResponse>(
+                RequestSpecs.authAsUser(userRequest.getUsername(), userRequest.getPassword()),
+                Endpoint.RENAME,
+                ResponseSpecs.requestReturnsOK())
+                .get();
+
+        softly.assertThat(profileResponse.getName()).isEqualTo(newName);
     }
 }

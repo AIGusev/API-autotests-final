@@ -1,6 +1,10 @@
 package iteration3;
 
-import iteration3.models.*;
+import iteration3.models.CreateAccountResponse;
+import iteration3.models.DepositRequest;
+import iteration3.models.DepositResponse;
+import iteration3.models.TransferRequest;
+import iteration3.models.TransferResponse;
 import iteration3.skeleton.Endpoint;
 import iteration3.skeleton.requesters.ValidatedCrudRequester;
 import iteration3.specs.RequestSpecs;
@@ -18,13 +22,13 @@ public class TransferTest extends BaseTest {
                 RequestSpecs.authAsUser(userRequest.getUsername(), userRequest.getPassword()),
                 Endpoint.ACCOUNTS,
                 ResponseSpecs.entityWasCreated())
-                .post(null);
+                .post();
 
         var receiver = new ValidatedCrudRequester<CreateAccountResponse>(
                 RequestSpecs.authAsUser(userRequest.getUsername(), userRequest.getPassword()),
                 Endpoint.ACCOUNTS,
                 ResponseSpecs.entityWasCreated())
-                .post(null);
+                .post();
 
         double depositAmount = 100.00;
         double transferAmount = 50.00;

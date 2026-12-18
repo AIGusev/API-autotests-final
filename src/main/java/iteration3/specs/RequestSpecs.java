@@ -6,7 +6,6 @@ import io.restassured.filter.log.RequestLoggingFilter;
 import io.restassured.filter.log.ResponseLoggingFilter;
 import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
-import iteration3.specs.ResponseSpecs;
 import iteration3.models.LoginUserRequest;
 import iteration3.skeleton.Endpoint;
 import iteration3.skeleton.requesters.CrudRequester;
@@ -16,9 +15,13 @@ import java.util.List;
 import java.util.Map;
 
 public class RequestSpecs {
-    private static Map<String, String> authHeaders = new HashMap<>(Map.of("admin", "Basic YWRtaW46YWRtaW4="));
+    private static Map<String, String> authHeaders = new HashMap<>(Map.of(
+            AuthConstants.ADMIN_USERNAME,
+            AuthConstants.ADMIN_BASIC_AUTH
+    ));
 
-    private RequestSpecs(){}
+    private RequestSpecs() {
+    }
 
     private static RequestSpecBuilder defaultRequestBuilder() {
         return new RequestSpecBuilder()
@@ -34,7 +37,7 @@ public class RequestSpecs {
 
     public static RequestSpecification adminSpec() {
         return defaultRequestBuilder()
-                .addHeader("Authorization", authHeaders.get("admin"))
+                .addHeader(AuthConstants.HEADER_AUTHORIZATION, authHeaders.get(AuthConstants.ADMIN_USERNAME))
                 .build();
     }
 
@@ -48,7 +51,7 @@ public class RequestSpecs {
                     ResponseSpecs.requestReturnsOK())
                     .post(LoginUserRequest.builder().username(username).password(password).build())
                     .extract()
-                    .header("Authorization");
+                    .header(AuthConstants.HEADER_AUTHORIZATION);
 
             authHeaders.put(username, userAuthHeader);
         } else {
@@ -56,7 +59,7 @@ public class RequestSpecs {
         }
 
         return defaultRequestBuilder()
-                .addHeader("Authorization", userAuthHeader)
+                .addHeader(AuthConstants.HEADER_AUTHORIZATION, userAuthHeader)
                 .build();
     }
 }
